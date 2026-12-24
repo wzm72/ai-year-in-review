@@ -15,25 +15,25 @@
 
 ## 快速开始
 
-### 方式一：普通用户一键双击（推荐，免装 Python）
+### 方式一：Windows 一键双击（推荐，免装 Python）
 
-前往本仓库右侧 **Releases** 页面下载对应系统版本，运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开：
+前往本仓库右侧 **Releases** 页面下载 `year-in-ai-windows-x64.exe` 直接双击运行，报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
-- **Windows**：下载 `year-in-ai-windows-x64.exe` 直接双击运行。
-  - *首次运行提示*：因未购买商业签名证书，若出现 Windows SmartScreen 蓝色提醒，点 **「更多信息」→「仍要运行」** 即可。
-- **macOS（Apple Silicon）**：下载 `year-in-ai-macos-arm64.zip` 解压后，双击 `双击生成年度来信.command`。
-  - *首次运行提示*：若提示“无法验证开发者”，请右键点击文件选择 **「打开」**，或在「系统设置 → 隐私与安全性」中点击 **「仍要打开」**。
+- *首次运行提示*：因未购买商业签名证书，若出现 Windows SmartScreen 蓝色提醒，点 **「更多信息」→「仍要运行」** 即可。
 
-### 方式二：开发者一行命令直接跑（免下载安装包、无系统弹窗）
+### 方式二：macOS / 开发者一行命令直接跑（免打包、无未签名弹窗）
 
-如果本机已装 [`uv`](https://docs.astral.sh/uv/)（或 `pipx`），终端复制一行直接运行（把 `wzm72` 替换为你的 GitHub 用户名）：
+macOS（Apple Silicon / Intel）与 Windows 开发者推荐直接用 [`uv`](https://docs.astral.sh/uv/)（或 `pipx`）一行运行，免去 macOS Gatekeeper 未签名拦截弹窗：
 
 ```bash
-# 使用 uvx 一行即跑（Windows / macOS 通用）
-uvx --from git+https://github.com/wzm72/ai-year-in-review.git year-in-ai
+# 直接从 GitHub 一行即跑（macOS / Windows 通用）
+uvx --from git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
 
 # 或使用 pipx
-pipx run --spec git+https://github.com/wzm72/ai-year-in-review.git year-in-ai
+pipx run --spec git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
+
+# 发布至 PyPI 后可直接使用更短命令（无需带仓库链接）
+uvx ai-year-in-review
 ```
 
 ### 方式三：克隆源码本地运行（二次开发 / 自定义）
@@ -87,10 +87,8 @@ python run.py --merge snapshot-2026-WIN.json snapshot-2026-Mac.json --out output
 
 ```bash
 pip install -e ".[build]"
-# Windows
+# 构建 Windows 单文件 exe
 pyinstaller --onefile --clean --name year-in-ai-windows-x64 --add-data "sources.toml;." --paths src run.py
-# macOS
-pyinstaller --onefile --clean --name year-in-ai --add-data "sources.toml:." --paths src run.py
 ```
 
 ## 开源协议

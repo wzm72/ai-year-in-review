@@ -1,18 +1,34 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-year-in-review"
-version = "0.1.0"
+version = "0.1.1"
 description = "100% 本地只读跨平台 AI 年度来信与高清 AI 票根生成器（Windows / macOS，支持双机合并）"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 keywords = ["ai", "year-in-review", "cursor", "codex", "claude-code", "copilot", "antigravity", "local-first"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = [
     "zstandard>=0.23.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/wzm72/ai-year-in-review"
+Repository = "https://github.com/wzm72/ai-year-in-review"
+Issues = "https://github.com/wzm72/ai-year-in-review/issues"
 
 [project.optional-dependencies]
 build = [
@@ -20,6 +36,7 @@ build = [
 ]
 
 [project.scripts]
+ai-year-in-review = "year_in_ai.cli:main"
 year-in-ai = "year_in_ai.cli:main"
 
 [tool.setuptools.packages.find]

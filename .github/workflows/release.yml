@@ -1,4 +1,4 @@
-name: Build and Release Binaries
+name: Build and Release Windows Binary
 
 on:
   push:
@@ -28,49 +28,9 @@ jobs:
         with:
           name: year-in-ai-windows-x64
           path: dist/year-in-ai-windows-x64.exe
-
-  build-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-      - name: Install dependencies
-        run: |
-          python3 -m pip install --upgrade pip
-          pip install -e ".[build]"
-      - name: Build macOS arm64 binary and launcher bundle
-        run: |
-          pyinstaller --onefile --clean --name year-in-ai --add-data "sources.toml:." --paths src run.py
-          mkdir -p release-mac
-          cp dist/year-in-ai release-mac/year-in-ai
-          cat << 'EOF' > release-mac/双击生成年度来信.command
-          #!/bin/bash
-          cd "$(dirname "$0")"
-          ./year-in-ai
-          echo ""
-          read -n 1 -s -r -p "已完成（报告已保存至 ~/Downloads/AI-Year-In-Review），按任意键关闭窗口..."
-          EOF
-          chmod +x release-mac/year-in-ai release-mac/双击生成年度来信.command
-          (cd release-mac && zip -r ../year-in-ai-macos-arm64.zip .)
-      - uses: actions/upload-artifact@v4
-        with:
-          name: year-in-ai-macos-arm64
-          path: year-in-ai-macos-arm64.zip
-
-  publish-release:
-    needs: [build-windows, build-macos]
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          path: artifacts
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: |
-            artifacts/year-in-ai-windows-x64/year-in-ai-windows-x64.exe
-            artifacts/year-in-ai-macos-arm64/year-in-ai-macos-arm64.zip
+          files: dist/year-in-ai-windows-x64.exe

@@ -46,11 +46,13 @@ def _resolve_output_and_cache(
     general: dict[str, Any],
     base_dir: Path,
     no_cache: bool,
+    has_config_file: bool = True,
 ) -> tuple[Path, Path | None]:
-    """解析输出目录与增量缓存路径；打包单文件模式下默认写入 ~/Downloads/AI-Year-In-Review。"""
+    """解析输出目录与增量缓存路径；打包单文件或 uvx/PyPI 无配置运行时默认写入 ~/Downloads/AI-Year-In-Review。"""
+    standalone_mode = _is_frozen() or not has_config_file
     if args_out:
         out_dir = expand_path(args_out) if Path(args_out).is_absolute() or args_out.startswith("~") else (Path.cwd() / args_out)
-    elif _is_frozen():
+    elif standalone_mode:
         out_dir = default_downloads_dir() / "AI-Year-In-Review"
     else:
         raw_out = str(general.get("output_dir") or "output")
@@ -58,11 +60,11 @@ def _resolve_output_and_cache(
 
     if no_cache:
         return out_dir, None
+    if standalone_mode:
+        return out_dir, out_dir / "scan-cache.sqlite"
     raw_cache = str(general.get("cache_db") or "")
     if not raw_cache:
         return out_dir, None
-    if _is_frozen():
-        return out_dir, out_dir / "scan-cache.sqlite"
     cache_path = expand_path(raw_cache) if Path(raw_cache).is_absolute() or raw_cache.startswith("~") else (base_dir / raw_cache)
     return out_dir, cache_path
 
@@ -146,8 +148,11 @@ def main(argv: list[str] | None = None) -> int:
     custom_paths: dict[str, list[str]] = cfg.get("custom_paths") or {}
 
     year = args.year or int(general.get("year") or 2026)
-    base_dir = cfg_path.parent if cfg_path.is_file() else Path.cwd()
-    out_dir, cache_path = _resolve_output_and_cache(args.out, general, base_dir, args.no_cache)
+    has_config_file = cfg_path.is_file()
+    base_dir = cfg_path.parent if has_config_file else Path.cwd()
+    out_dir, cache_path = _resolve_output_and_cache(
+        args.out, general, base_dir, args.no_cache, has_config_file=has_config_file
+    )
     auto_open = (not args.no_open) and bool(general.get("auto_open", True))
 
     # 双机合并模式
