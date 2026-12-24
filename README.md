@@ -15,26 +15,37 @@
 
 ## 快速开始
 
-### 方式一：Windows 一键双击（推荐，免装 Python）
+### 方式一：Windows 一键双击（优先推荐，免装 Python）
 
 前往本仓库右侧 **Releases** 页面下载 `year-in-ai-windows-x64.exe` 直接双击运行，报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
 - *首次运行提示*：因未购买商业签名证书，若出现 Windows SmartScreen 蓝色提醒，点 **「更多信息」→「仍要运行」** 即可。
 
-### 方式二：macOS / 开发者一行命令直接跑（免打包、无未签名弹窗）
+### 方式二：macOS / Windows 一行命令直接跑（PyPI 免打包、无弹窗）
 
-macOS（Apple Silicon / Intel）与 Windows 开发者推荐直接用 [`uv`](https://docs.astral.sh/uv/)（或 `pipx`）一行运行，免去 macOS Gatekeeper 未签名拦截弹窗：
+已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 macOS（Apple Silicon / Intel）与 Windows，无需下载安装包，也能绕开系统未签名拦截弹窗。
+
+- **运行前提**：若用 `uvx` 需先安装 [`uv`](https://docs.astral.sh/uv/)（安装后自带 `uvx`，无需提前装 Python，最推荐）：
+  - **macOS**：`curl -LsSf https://astral.sh/uv/install.sh | sh`（或 `brew install uv`）
+  - **Windows（PowerShell）**：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`（或 `winget install --id=astral-sh.uv -e`）
+
+安装完成后，终端复制一行直接运行：
 
 ```bash
-# 直接从 GitHub 一行即跑（macOS / Windows 通用）
-uvx --from git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
-
-# 或使用 pipx
-pipx run --spec git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
-
-# 发布至 PyPI 后可直接使用更短命令（无需带仓库链接）
+# 推荐：使用 uvx 从 PyPI 一行直接运行（macOS / Windows 通用）
 uvx ai-year-in-review
+
+# 备选：如果本机已装 Python + pip（无需装 uv）
+pip install ai-year-in-review && ai-year-in-review
+
+# 备选：如果本机已装 pipx
+pipx run ai-year-in-review
+
+# 备选：体验 GitHub 最新开发版
+uvx --from git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
 ```
+
+运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
 ### 方式三：克隆源码本地运行（二次开发 / 自定义）
 
