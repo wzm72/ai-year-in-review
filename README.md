@@ -15,17 +15,29 @@
 
 ## 快速开始
 
-### 方式一：Windows 一键双击（优先推荐，免装 Python）
+### 方式一：一键双击（优先推荐，免装 Python）
 
-前往本仓库右侧 **Releases** 页面下载 `year-in-ai-windows-x64.exe` 直接双击运行，报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
+- **Windows**：前往本仓库右侧 **Releases** 页面下载 `year-in-ai-windows-x64.exe` 直接双击运行；首次若出现 Windows SmartScreen 蓝色提醒（未购买商业签名证书），点 **「更多信息」→「仍要运行」** 即可。
+- **macOS（Apple Silicon）**：前往 **Releases**（或手动触发本仓库 Actions 中的 **Build macOS Binary (Manual)** 工作流）下载 `year-in-ai-macos-arm64.zip`，解压后双击 `year-in-ai-macos-arm64.command` 运行。
+  - *首次运行提示*：因未购买 Apple 开发者公证证书，macOS 首次拦截时请前往 **「系统设置」→「隐私与安全性」→「仍要打开」** 放行（或在终端执行 `xattr -dr com.apple.quarantine year-in-ai-macos-arm64.command` 后再双击）。
 
-- *首次运行提示*：因未购买商业签名证书，若出现 Windows SmartScreen 蓝色提醒，点 **「更多信息」→「仍要运行」** 即可。
+运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
-### 方式二：macOS / Windows 一行命令直接跑（PyPI 免打包、无弹窗）
+### 方式二：一行命令直接跑（PyPI 免打包、无系统未签名弹窗）
 
 已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 macOS（Apple Silicon / Intel）与 Windows，无需下载安装包，也能绕开系统未签名拦截弹窗。
 
-- **运行前提**：若用 `uvx` 需先安装 [`uv`](https://docs.astral.sh/uv/)（安装后自带 `uvx`，无需提前装 Python，最推荐）：
+- **macOS 零前置一键脚本（免手动装 `uv` / `pip`）**：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wzm72/ai-year-in-review/main/scripts/run-macos.sh | sh
+# 如需传递参数（如默认隐私脱敏）
+curl -fsSL https://raw.githubusercontent.com/wzm72/ai-year-in-review/main/scripts/run-macos.sh | sh -s -- --privacy
+```
+
+  > **透明说明（会额外安装的内容）**：如本机尚未安装 `uv`，该脚本会自动调用 Astral 官方安装器将 `uv` 安装到用户目录 `~/.local/bin`；首次运行 `uvx` 时，`uv` 还会在用户目录自动下载并缓存独立的 Python 3.11+ 运行时及 `ai-year-in-review` 程序包（通常位于 `~/.local/share/uv` 与 `~/.cache/uv`），**不会修改系统自带 Python，也不会写入全局系统目录**。若不希望自动安装上述内容，请改用方式一的独立包或下方手动方式。
+
+- **手动安装前提（如已装 `uv` / `pip` / `pipx` 可直接跳过）**：
   - **macOS**：`curl -LsSf https://astral.sh/uv/install.sh | sh`（或 `brew install uv`）
   - **Windows（PowerShell）**：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`（或 `winget install --id=astral-sh.uv -e`）
 
@@ -50,6 +62,12 @@ uvx --from git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
 ### 方式三：克隆源码本地运行（二次开发 / 自定义）
 
 运行前提：Python 3.11+。
+
+- **一键运行脚本（推荐，自动创建/复用 `.venv` 并安装依赖）**：
+  - **Windows**：双击根目录 `run.bat`（或终端执行 `.\run.bat`，支持透传 `--privacy` 等参数）。
+  - **macOS**：访达双击根目录 `run.command`（或终端执行 `./run.command`；若直接下载源码 ZIP，请先执行一次 `chmod +x run.command`）。
+
+- **手动命令运行**：
 
 ```bash
 # Windows (PowerShell)

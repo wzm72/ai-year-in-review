@@ -1,0 +1,42 @@
+name: Build macOS Binary (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "可选：填写已有 Release 标签（如 v0.1.1）以追加上传产物；留空则仅保存 Actions Artifact"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[build]"
+      - name: Build macOS single-file binary
+        run: |
+          pyinstaller --onefile --clean --name year-in-ai-macos-arm64.command --add-data "sources.toml:." --paths src run.py
+          chmod +x dist/year-in-ai-macos-arm64.command
+          ./dist/year-in-ai-macos-arm64.command --help
+          (cd dist && zip -9 year-in-ai-macos-arm64.zip year-in-ai-macos-arm64.command)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: year-in-ai-macos-arm64
+          path: dist/year-in-ai-macos-arm64.zip
+      - name: Attach binary to GitHub Release
+        if: ${{ inputs.release_tag != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          files: dist/year-in-ai-macos-arm64.zip
