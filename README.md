@@ -23,41 +23,35 @@
 
 运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
-### 方式二：一行命令直接跑（PyPI 免打包、无系统未签名弹窗）
+### 方式二：统一使用 `pip` 自动检测安装并运行（PyPI 免打包、无系统未签名弹窗）
 
-已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 macOS（Apple Silicon / Intel）与 Windows，无需下载安装包，也能绕开系统未签名拦截弹窗。
+已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 Windows 与 macOS（Apple Silicon / Intel）。复制下方 **2 行命令**直接执行：自动检测 Python 3.11+ 与 `pip`，**缺什么补什么**，装完即跑（报告默认保存在 `下载/AI-Year-In-Review/` 并自动打开浏览器）。
 
-- **macOS 零前置一键脚本（免手动装 `uv` / `pip`）**：
+- **Windows（PowerShell）**：
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/wzm72/ai-year-in-review/main/scripts/run-macos.sh | sh
-# 如需传递参数（如默认隐私脱敏）
-curl -fsSL https://raw.githubusercontent.com/wzm72/ai-year-in-review/main/scripts/run-macos.sh | sh -s -- --privacy
+```powershell
+if ((python -c "import sys;print(int(sys.version_info>=(3,11)))" 2>$null) -ne "1") { winget install -e --id Python.Python.3.13; $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+";"+[Environment]::GetEnvironmentVariable("Path","User") }
+if (!(python -m pip --version 2>$null)) { python -m ensurepip --upgrade }; python -m pip install -U ai-year-in-review; if ($?) { ai-year-in-review }
 ```
 
-  > **透明说明（会额外安装的内容）**：如本机尚未安装 `uv`，该脚本会自动调用 Astral 官方安装器将 `uv` 安装到用户目录 `~/.local/bin`；首次运行 `uvx` 时，`uv` 还会在用户目录自动下载并缓存独立的 Python 3.11+ 运行时及 `ai-year-in-review` 程序包（通常位于 `~/.local/share/uv` 与 `~/.cache/uv`），**不会修改系统自带 Python，也不会写入全局系统目录**。若不希望自动安装上述内容，请改用方式一的独立包或下方手动方式。
-
-- **手动安装前提（如已装 `uv` / `pip` / `pipx` 可直接跳过）**：
-  - **macOS**：`curl -LsSf https://astral.sh/uv/install.sh | sh`（或 `brew install uv`）
-  - **Windows（PowerShell）**：`powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`（或 `winget install --id=astral-sh.uv -e`）
-
-安装完成后，终端复制一行直接运行：
+- **macOS（终端）**：
 
 ```bash
-# 推荐：使用 uvx 从 PyPI 一行直接运行（macOS / Windows 通用）
-uvx ai-year-in-review
-
-# 备选：如果本机已装 Python + pip（无需装 uv）
-pip install ai-year-in-review && ai-year-in-review
-
-# 备选：如果本机已装 pipx
-pipx run ai-year-in-review
-
-# 备选：体验 GitHub 最新开发版
-uvx --from git+https://github.com/wzm72/ai-year-in-review.git ai-year-in-review
+python3 -c 'import sys; raise SystemExit(sys.version_info<(3,11))' 2>/dev/null || { brew install python@3.13 && export PATH="/opt/homebrew/opt/python@3.13/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"; }
+(python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade) && (python3 -m pip install -U ai-year-in-review || python3 -m pip install --break-system-packages -U ai-year-in-review) && ai-year-in-review
 ```
 
-运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
+> **兜底说明**：若 Windows 没有 `winget` 或 macOS 未装 Homebrew 且没有 Python 3.11+，请先前往 [python.org](https://www.python.org/downloads/) 安装 Python 3.13（Windows 记得勾选 **Add python.exe to PATH**），重开终端后再执行第 2 行即可。
+
+- **一键卸载（用完即清，不影响系统 Python 与 `pip`）**：
+
+```bash
+# Windows
+python -m pip uninstall -y ai-year-in-review
+
+# macOS（若此前带 --break-system-packages 安装，请一并追加该参数）
+python3 -m pip uninstall -y ai-year-in-review
+```
 
 ### 方式三：克隆源码本地运行（二次开发 / 自定义）
 
