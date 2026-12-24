@@ -29,14 +29,20 @@
 - **场景 A：本机已有 Python 3.11+ 与 `pip`（直接一行安装运行，推荐）**：
 
 ```bash
-# Windows (PowerShell)：直接安装并运行（CMD 下可将 ; 换成 &&）
-python -m pip install -U ai-year-in-review; ai-year-in-review
+# Windows (PowerShell)：直接安装并运行（CMD 下可改为 python -m pip install -U ai-year-in-review && ai-year-in-review）
+python -m pip install -U ai-year-in-review; if ($?) { ai-year-in-review }
 
 # macOS / Linux：直接安装并运行
 python3 -m pip install -U ai-year-in-review && ai-year-in-review
 
 # macOS Homebrew Python 3.12+ 若遇 externally-managed-environment 报错，改用：
 python3 -m pip install --break-system-packages -U ai-year-in-review && ai-year-in-review
+
+# 国内网络直连 PyPI 慢或报 ReadTimeoutError 超时，追加清华镜像源秒装：
+# Windows (PowerShell)
+python -m pip install -U -i https://pypi.tuna.tsinghua.edu.cn/simple ai-year-in-review; if ($?) { ai-year-in-review }
+# macOS / Linux
+python3 -m pip install -U -i https://pypi.tuna.tsinghua.edu.cn/simple ai-year-in-review && ai-year-in-review
 ```
 
 - **场景 B：不确定环境 / 缺 Python 或 `pip`（先自检补齐再运行，点右上角复制整段一起执行）**：
@@ -57,7 +63,9 @@ python3 -c 'import sys; raise SystemExit(sys.version_info<(3,11))' 2>/dev/null |
 (python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade) && (python3 -m pip install -U ai-year-in-review || python3 -m pip install --break-system-packages -U ai-year-in-review) && ai-year-in-review
 ```
 
-> **兜底说明**：若 Windows 没有 `winget` 或 macOS 未装 Homebrew 且没有 Python 3.11+，请先前往 [python.org](https://www.python.org/downloads/) 安装 Python 3.13（Windows 记得勾选 **Add python.exe to PATH**），重开终端后再执行场景 A 即可。
+> **常见排错与兜底**：
+> - 若安装成功但终端仍提示找不到 `ai-year-in-review`（Python `Scripts` 目录未入 PATH），可直接运行 `python -c "from year_in_ai.cli import main; raise SystemExit(main())"`（macOS 用 `python3`）。
+> - 若 Windows 没有 `winget` 或 macOS 未装 Homebrew 且没有 Python 3.11+，请先前往 [python.org](https://www.python.org/downloads/) 安装 Python 3.13（Windows 记得勾选 **Add python.exe to PATH**），重开终端后再执行场景 A 即可。
 
 - **一键卸载（用完即清，不影响系统 Python 与 `pip`）**：
 
