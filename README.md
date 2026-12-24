@@ -10,7 +10,6 @@
   - **完整 Token 统计**：Codex（支持 `.jsonl` / `.jsonl.zst` 与多账号目录）、Antigravity（CLI / Desktop）、Claude Code（CLI / Desktop）、Qoder / Qoder CN、Cline。
   - **局部落盘 Token + 专属亮点**：Cursor（只读流式解析 `state.vscdb`、`workspaceStorage`、`agent-transcripts` 以及 `ai-code-tracking.db` 代码追踪指标）。
   - **仅计入会数与交互（本地无 Token 字段，报告透明标注）**：GitHub Copilot（VS Code `chatSessions` / Copilot CLI / JetBrains 活跃目录）、豆包 CLI（`doubao_cli` 轨迹）、Kiro（`.chat`）、Grok、Kimi、MiniMax、ZCode、TRAE。
-  - **可选协作指标**：One 工作台任务、审查与交接计数。
 - **Windows + macOS 双机合并**：两台电脑各生成一份不含聊天原文的 `snapshot-<year>-<host>.json`，通过 `--merge` 合并去重为一封完整全年来信。
 
 ## 快速开始
