@@ -23,25 +23,42 @@
 
 运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
-### 方式二：统一使用 `pip` 自动检测安装并运行（PyPI 免打包、无系统未签名弹窗）
+### 方式二：统一使用 `pip` 安装运行（PyPI 免打包、无系统未签名弹窗）
 
-已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 Windows 与 macOS（Apple Silicon / Intel）。复制下方 **2 行命令**直接执行：自动检测 Python 3.11+ 与 `pip`，**缺什么补什么**，装完即跑（报告默认保存在 `下载/AI-Year-In-Review/` 并自动打开浏览器）。
+已发布至 [PyPI](https://pypi.org/project/ai-year-in-review/)，支持 Windows 与 macOS（Apple Silicon / Intel）。运行后报告默认保存在 `下载/AI-Year-In-Review/` 目录并自动在浏览器打开。
 
-- **Windows（PowerShell）**：
+- **场景 A：本机已有 Python 3.11+ 与 `pip`（直接一行安装运行，推荐）**：
+
+```bash
+# Windows (PowerShell)：直接安装并运行（CMD 下可将 ; 换成 &&）
+python -m pip install -U ai-year-in-review; ai-year-in-review
+
+# macOS / Linux：直接安装并运行
+python3 -m pip install -U ai-year-in-review && ai-year-in-review
+
+# macOS Homebrew Python 3.12+ 若遇 externally-managed-environment 报错，改用：
+python3 -m pip install --break-system-packages -U ai-year-in-review && ai-year-in-review
+```
+
+- **场景 B：不确定环境 / 缺 Python 或 `pip`（先自检补齐再运行，点右上角复制整段一起执行）**：
 
 ```powershell
+# Windows (PowerShell)：整段复制粘贴回车即可
+# 1. 检测 Python >= 3.11，不足则用 winget 安装 Python 3.13 并刷新当前窗口 PATH
 if ((python -c "import sys;print(int(sys.version_info>=(3,11)))" 2>$null) -ne "1") { winget install -e --id Python.Python.3.13; $env:Path=[Environment]::GetEnvironmentVariable("Path","Machine")+";"+[Environment]::GetEnvironmentVariable("Path","User") }
+# 2. 检测 pip（缺失则用 ensurepip 补齐），随后安装并运行 ai-year-in-review
 if (!(python -m pip --version 2>$null)) { python -m ensurepip --upgrade }; python -m pip install -U ai-year-in-review; if ($?) { ai-year-in-review }
 ```
 
-- **macOS（终端）**：
-
 ```bash
+# macOS（终端）：整段复制粘贴回车即可
+# 1. 检测 python3 >= 3.11，不足则通过 Homebrew 安装 python@3.13 并刷新当前 PATH
 python3 -c 'import sys; raise SystemExit(sys.version_info<(3,11))' 2>/dev/null || { brew install python@3.13 && export PATH="/opt/homebrew/opt/python@3.13/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"; }
+# 2. 检测 pip（缺失则补齐），安装 ai-year-in-review（遇 PEP 668 自动兜底）并运行
 (python3 -m pip --version >/dev/null 2>&1 || python3 -m ensurepip --upgrade) && (python3 -m pip install -U ai-year-in-review || python3 -m pip install --break-system-packages -U ai-year-in-review) && ai-year-in-review
 ```
 
-> **兜底说明**：若 Windows 没有 `winget` 或 macOS 未装 Homebrew 且没有 Python 3.11+，请先前往 [python.org](https://www.python.org/downloads/) 安装 Python 3.13（Windows 记得勾选 **Add python.exe to PATH**），重开终端后再执行第 2 行即可。
+> **兜底说明**：若 Windows 没有 `winget` 或 macOS 未装 Homebrew 且没有 Python 3.11+，请先前往 [python.org](https://www.python.org/downloads/) 安装 Python 3.13（Windows 记得勾选 **Add python.exe to PATH**），重开终端后再执行场景 A 即可。
 
 - **一键卸载（用完即清，不影响系统 Python 与 `pip`）**：
 
