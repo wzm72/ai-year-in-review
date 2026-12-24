@@ -1,0 +1,33 @@
+# OS & System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor & IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets & Local Env
+.env
+.env.*
+!.env.example
+
+# Python & Packaging Artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+*.spec
+
+# Generated Local Reports & Caches (never commit user data)
+output/
+*.sqlite
+*.db
+*.db-shm
+*.db-wal
+*.log

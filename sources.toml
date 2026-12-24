@@ -1,0 +1,37 @@
+# AI-Year-In-Review 配置文件（Windows / macOS 通用）
+# 所有扫描均为 100% 本地只读，不修改任何源文件、不上传任何数据。
+
+[general]
+year = 2026
+# 输出目录（相对本目录或绝对路径，支持 ~）
+output_dir = "output"
+# 缓存数据库路径（用于加速二次扫描，设为 "" 可禁用缓存）
+cache_db = "output/scan-cache.sqlite"
+# 默认打开生成后的 HTML 报告
+auto_open = true
+
+[sources]
+# 核心与本机高频 AI 工具（true 启用，false 跳过）
+codex = true
+antigravity = true
+claude = true
+qoder = true
+cursor = true
+copilot = true
+doubao = true
+kiro = true
+cline = true
+# 扩展兼容（参考 One 支持清单，存在目录即自动扫描）
+kimi = true
+grok = true
+minimax = true
+zcode = true
+trae = true
+# 可选读取 One 自身协作记录（reviews / orchestration / one.db）
+one_collab = true
+
+[custom_paths]
+# 如某工具安装在非默认路径，可在此追加目录列表（Windows / macOS 均支持 ~ 与环境变量）
+# cursor = ["D:/custom/Cursor/User"]
+# doubao = ["~/Library/Application Support/doubao_cli"]
+# qoder = ["~/.qoder-work"]
