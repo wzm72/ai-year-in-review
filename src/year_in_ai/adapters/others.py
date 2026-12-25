@@ -121,7 +121,7 @@ class OneCollabAdapter(BaseAdapter):
     """可选读取 One 工作台自身协作记录（one.db 任务/交接、reviews、orchestration）。"""
 
     agent = "one_collab"
-    label = "One 工作台"
+    label = "agent工作台"
 
     def scan(
         self,
@@ -148,7 +148,7 @@ class OneCollabAdapter(BaseAdapter):
                                 or 0
                             )
                             if cnt > 0:
-                                out.extras.append(ExtraMetric("one", "tasks", "One 工作台创建任务", cnt))
+                                out.extras.append(ExtraMetric("one", "tasks", "agent工作台创建任务", cnt))
                         if "task_handoffs" in tables:
                             cnt = int(
                                 conn.execute(
