@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-year-in-review"
-version = "0.1.1"
+version = "0.1.2"
 description = "100% 本地只读跨平台 AI 年度来信与高清 AI 票根生成器（Windows / macOS，支持双机合并）"
 readme = "README.md"
 license = "MIT"
